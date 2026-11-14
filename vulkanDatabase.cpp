@@ -116,6 +116,12 @@ int VulkanDatabase::getReportId(VulkanDeviceInfo device)
 	url += "&androidproductmodel=" + QString::fromStdString(device.platformdetails["android.ProductModel"]);
 	url += "&androidproductmanufacturer=" + QString::fromStdString(device.platformdetails["android.ProductManufacturer"]);
 #endif
+#if defined(VK_USE_PLATFORM_OHOS)
+	// Include the product model and manufacturer to distinguish devices
+	// sharing the same GPU and driver version, as on Android.
+	url += "&ohosproductmodel=" + QString::fromStdString(device.platformdetails["ohos.ProductModel"]);
+	url += "&ohosproductmanufacturer=" + QString::fromStdString(device.platformdetails["ohos.ProductManufacturer"]);
+#endif
 	url = encodeUrl(url);
 	reply = httpGet(url);
 	return (!reply.isEmpty()) ? reply.toInt() : -1;
