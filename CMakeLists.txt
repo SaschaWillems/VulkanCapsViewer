@@ -40,7 +40,7 @@ if(NOT APPLE)
 
     if(WIN32)
         add_executable(vulkanCapsViewer WIN32 ${FILES_ALL} ${FILES_UI})
-        target_compile_definitions(vulkanCapsViewer PRIVATE _CRT_SECURE_NO_WARNINGS VK_USE_PLATFORM_WIN32_KHR)
+        target_compile_definitions(vulkanCapsViewer PRIVATE _CRT_SECURE_NO_WARNINGS VK_USE_PLATFORM_WIN32_KHR NOMINMAX)
     else()
         # Linux only
         add_executable(vulkanCapsViewer ${FILES_ALL} ${FILES_UI})
