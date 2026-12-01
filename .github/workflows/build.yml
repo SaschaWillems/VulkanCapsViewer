@@ -123,7 +123,7 @@ jobs:
 
   build_macosx:
     name: Build macOS
-    runs-on: macos-14
+    runs-on: macos-15
 
     steps:
       - uses: actions/checkout@v4
@@ -134,16 +134,11 @@ jobs:
         run: |
           echo "Available Xcode installations:"
           ls -1 /Applications | grep -i xcode || true
-          ls -d /Applications/Xcode*.app 2>/dev/null || true
-          # Choose the newest Xcode* app if present, otherwise leave system default
-          XCODE_DIR=$(ls -d /Applications/Xcode*.app 2>/dev/null | sort -V | tail -n1)
-          if [ -n "$XCODE_DIR" ]; then
-            echo "Selecting Xcode at $XCODE_DIR"
-            sudo xcode-select -s "${XCODE_DIR}/Contents/Developer"
-          else
-            echo "No /Applications/Xcode*.app found — leaving system default"
-            xcode-select -p || true
-          fi
+          # Use Xcode 16: Qt links the AGL framework, which the macOS 26 SDK of Xcode 26 no longer ships
+          XCODE_DIR=/Applications/Xcode_16.4.app
+          echo "Selecting Xcode at $XCODE_DIR"
+          sudo xcode-select -s "${XCODE_DIR}/Contents/Developer"
+          xcodebuild -version
 
       - uses: jurplel/install-qt-action@v4
         with:
