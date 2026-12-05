@@ -6,10 +6,11 @@
 * VK_AMD_shader_early_and_late_fragment_tests
 * VK_AMD_anti_lag
 
-# AMDX (2)
+# AMDX (3)
 
 * VK_AMDX_shader_enqueue
 * VK_AMDX_dense_geometry_format
+* VK_AMDX_multi_level_acceleration_structure
 
 # ANDROID (1)
 
@@ -32,7 +33,7 @@
 * VK_ARM_cooperative_matrix_layouts
 * VK_ARM_data_graph_neural_accelerator_statistics
 
-# EXT (113)
+# EXT (117)
 
 * VK_EXT_transform_feedback
 * VK_EXT_texture_compression_astc_hdr
@@ -145,8 +146,12 @@
 * VK_EXT_cooperative_matrix_maintenance1
 * VK_EXT_shader_subgroup_partitioned
 * VK_EXT_shader_ocp_microscaling_types
+* VK_EXT_external_semaphore_drm_syncobj
 * VK_EXT_primitive_restart_index
+* VK_EXT_vertex_address_binding_unrestricted
 * VK_EXT_image_tiling_control
+* VK_EXT_cooperative_vector
+* VK_EXT_shader_early_and_late_fragment_tests
 
 # GOOGLE (1)
 
@@ -187,7 +192,6 @@
 * VK_KHR_ray_tracing_pipeline
 * VK_KHR_ray_query
 * VK_KHR_sampler_ycbcr_conversion
-* VK_KHR_portability_subset
 * VK_KHR_maintenance3
 * VK_KHR_shader_subgroup_extended_types
 * VK_KHR_8bit_storage
@@ -261,6 +265,7 @@
 * VK_KHR_pipeline_library_group_handles
 * VK_KHR_maintenance11
 * VK_KHR_extended_flags
+* VK_KHR_maintenance12
 
 # MESA (1)
 
@@ -270,7 +275,7 @@
 
 * VK_MSFT_layered_driver
 
-# NV (46)
+# NV (47)
 
 * VK_NV_corner_sampled_image
 * VK_NV_shader_sm_builtins
@@ -318,6 +323,7 @@
 * VK_NV_compute_occupancy_priority
 * VK_NV_cooperative_matrix_decode_vector
 * VK_NV_private_data_base_handle
+* VK_NV_ycbcr_image_mipmaps
 
 # NVX (1)
 
@@ -362,4 +368,4 @@
 * VK_VALVE_shader_mixed_float_dot_product
 * VK_VALVE_buffer_device_address_allocation_alignment
 
-Total: 310 extensions
+Total: 316 extensions

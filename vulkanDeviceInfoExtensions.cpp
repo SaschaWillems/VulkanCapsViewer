@@ -753,6 +753,18 @@ void VulkanDeviceInfoExtensions::readPhysicalProperties_EXT() {
 		pushProperty2(extension, "maxVectorComponents", QVariant(extProps->maxVectorComponents));
 		delete extProps;
 	}
+	if (extensionSupported("VK_EXT_cooperative_vector")) {
+		const char* extension("VK_EXT_cooperative_vector");
+		VkPhysicalDeviceCooperativeVectorPropertiesEXT* extProps = new VkPhysicalDeviceCooperativeVectorPropertiesEXT{};
+		extProps->sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_VECTOR_PROPERTIES_EXT;
+		deviceProps2 = initDeviceProperties2(extProps);
+		vulkanContext.vkGetPhysicalDeviceProperties2KHR(device, &deviceProps2);
+		pushProperty2(extension, "cooperativeVectorSupportedStages", QVariant(extProps->cooperativeVectorSupportedStages));
+		pushProperty2(extension, "cooperativeVectorTrainingFloat16Accumulation", QVariant(bool(extProps->cooperativeVectorTrainingFloat16Accumulation)));
+		pushProperty2(extension, "cooperativeVectorTrainingFloat32Accumulation", QVariant(bool(extProps->cooperativeVectorTrainingFloat32Accumulation)));
+		pushProperty2(extension, "maxCooperativeVectorComponents", QVariant(extProps->maxCooperativeVectorComponents));
+		delete extProps;
+	}
 }
 void VulkanDeviceInfoExtensions::readPhysicalProperties_HUAWEI() {
 	VkPhysicalDeviceProperties2 deviceProps2{};
@@ -900,15 +912,6 @@ void VulkanDeviceInfoExtensions::readPhysicalProperties_KHR() {
 		pushProperty2(extension, "maxRayDispatchInvocationCount", QVariant(extProps->maxRayDispatchInvocationCount));
 		pushProperty2(extension, "shaderGroupHandleAlignment", QVariant(extProps->shaderGroupHandleAlignment));
 		pushProperty2(extension, "maxRayHitAttributeSize", QVariant(extProps->maxRayHitAttributeSize));
-		delete extProps;
-	}
-	if (extensionSupported("VK_KHR_portability_subset")) {
-		const char* extension("VK_KHR_portability_subset");
-		VkPhysicalDevicePortabilitySubsetPropertiesKHR* extProps = new VkPhysicalDevicePortabilitySubsetPropertiesKHR{};
-		extProps->sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PORTABILITY_SUBSET_PROPERTIES_KHR;
-		deviceProps2 = initDeviceProperties2(extProps);
-		vulkanContext.vkGetPhysicalDeviceProperties2KHR(device, &deviceProps2);
-		pushProperty2(extension, "minVertexInputBindingStrideAlignment", QVariant(extProps->minVertexInputBindingStrideAlignment));
 		delete extProps;
 	}
 	if (extensionSupported("VK_KHR_maintenance3")) {
@@ -1219,6 +1222,15 @@ void VulkanDeviceInfoExtensions::readPhysicalProperties_KHR() {
 		pushProperty2(extension, "rgba4OpaqueBlackSwizzled", QVariant(bool(extProps->rgba4OpaqueBlackSwizzled)));
 		pushProperty2(extension, "resolveSrgbFormatAppliesTransferFunction", QVariant(bool(extProps->resolveSrgbFormatAppliesTransferFunction)));
 		pushProperty2(extension, "resolveSrgbFormatSupportsTransferFunctionControl", QVariant(bool(extProps->resolveSrgbFormatSupportsTransferFunctionControl)));
+		delete extProps;
+	}
+	if (extensionSupported("VK_KHR_maintenance12")) {
+		const char* extension("VK_KHR_maintenance12");
+		VkPhysicalDeviceMaintenance12PropertiesKHR* extProps = new VkPhysicalDeviceMaintenance12PropertiesKHR{};
+		extProps->sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_MAINTENANCE_12_PROPERTIES_KHR;
+		deviceProps2 = initDeviceProperties2(extProps);
+		vulkanContext.vkGetPhysicalDeviceProperties2KHR(device, &deviceProps2);
+		pushProperty2(extension, "maxInputAttachmentIndex", QVariant(extProps->maxInputAttachmentIndex));
 		delete extProps;
 	}
 }
@@ -1674,6 +1686,15 @@ void VulkanDeviceInfoExtensions::readPhysicalFeatures_AMDX() {
 		deviceFeatures2 = initDeviceFeatures2(extFeatures);
 		vulkanContext.vkGetPhysicalDeviceFeatures2KHR(device, &deviceFeatures2);
 		pushFeature2(extension, "denseGeometryFormat", extFeatures->denseGeometryFormat);
+		delete extFeatures;
+	}
+	if (extensionSupported("VK_AMDX_multi_level_acceleration_structure")) {
+		const char* extension("VK_AMDX_multi_level_acceleration_structure");
+		VkPhysicalDeviceMultiLevelAccelerationStructureFeaturesAMDX* extFeatures = new VkPhysicalDeviceMultiLevelAccelerationStructureFeaturesAMDX{};
+		extFeatures->sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_MULTI_LEVEL_ACCELERATION_STRUCTURE_FEATURES_AMDX;
+		deviceFeatures2 = initDeviceFeatures2(extFeatures);
+		vulkanContext.vkGetPhysicalDeviceFeatures2KHR(device, &deviceFeatures2);
+		pushFeature2(extension, "multiLevelAccelerationStructure", extFeatures->multiLevelAccelerationStructure);
 		delete extFeatures;
 	}
 }
@@ -2893,6 +2914,15 @@ void VulkanDeviceInfoExtensions::readPhysicalFeatures_EXT() {
 		pushFeature2(extension, "shaderMXInt8", extFeatures->shaderMXInt8);
 		delete extFeatures;
 	}
+	if (extensionSupported("VK_EXT_external_semaphore_drm_syncobj")) {
+		const char* extension("VK_EXT_external_semaphore_drm_syncobj");
+		VkPhysicalDeviceExternalSemaphoreDrmSyncobjFeaturesEXT* extFeatures = new VkPhysicalDeviceExternalSemaphoreDrmSyncobjFeaturesEXT{};
+		extFeatures->sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_EXTERNAL_SEMAPHORE_DRM_SYNCOBJ_FEATURES_EXT;
+		deviceFeatures2 = initDeviceFeatures2(extFeatures);
+		vulkanContext.vkGetPhysicalDeviceFeatures2KHR(device, &deviceFeatures2);
+		pushFeature2(extension, "externalSemaphoreDrmSyncobj", extFeatures->externalSemaphoreDrmSyncobj);
+		delete extFeatures;
+	}
 	if (extensionSupported("VK_EXT_primitive_restart_index")) {
 		const char* extension("VK_EXT_primitive_restart_index");
 		VkPhysicalDevicePrimitiveRestartIndexFeaturesEXT* extFeatures = new VkPhysicalDevicePrimitiveRestartIndexFeaturesEXT{};
@@ -2902,6 +2932,15 @@ void VulkanDeviceInfoExtensions::readPhysicalFeatures_EXT() {
 		pushFeature2(extension, "primitiveRestartIndex", extFeatures->primitiveRestartIndex);
 		delete extFeatures;
 	}
+	if (extensionSupported("VK_EXT_vertex_address_binding_unrestricted")) {
+		const char* extension("VK_EXT_vertex_address_binding_unrestricted");
+		VkPhysicalDeviceVertexAddressBindingUnrestrictedFeaturesEXT* extFeatures = new VkPhysicalDeviceVertexAddressBindingUnrestrictedFeaturesEXT{};
+		extFeatures->sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VERTEX_ADDRESS_BINDING_UNRESTRICTED_FEATURES_EXT;
+		deviceFeatures2 = initDeviceFeatures2(extFeatures);
+		vulkanContext.vkGetPhysicalDeviceFeatures2KHR(device, &deviceFeatures2);
+		pushFeature2(extension, "vertexAddressBindingUnrestricted", extFeatures->vertexAddressBindingUnrestricted);
+		delete extFeatures;
+	}
 	if (extensionSupported("VK_EXT_image_tiling_control")) {
 		const char* extension("VK_EXT_image_tiling_control");
 		VkPhysicalDeviceImageTilingControlFeaturesEXT* extFeatures = new VkPhysicalDeviceImageTilingControlFeaturesEXT{};
@@ -2909,6 +2948,26 @@ void VulkanDeviceInfoExtensions::readPhysicalFeatures_EXT() {
 		deviceFeatures2 = initDeviceFeatures2(extFeatures);
 		vulkanContext.vkGetPhysicalDeviceFeatures2KHR(device, &deviceFeatures2);
 		pushFeature2(extension, "imageTilingControl", extFeatures->imageTilingControl);
+		delete extFeatures;
+	}
+	if (extensionSupported("VK_EXT_cooperative_vector")) {
+		const char* extension("VK_EXT_cooperative_vector");
+		VkPhysicalDeviceCooperativeVectorFeaturesEXT* extFeatures = new VkPhysicalDeviceCooperativeVectorFeaturesEXT{};
+		extFeatures->sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_VECTOR_FEATURES_EXT;
+		deviceFeatures2 = initDeviceFeatures2(extFeatures);
+		vulkanContext.vkGetPhysicalDeviceFeatures2KHR(device, &deviceFeatures2);
+		pushFeature2(extension, "cooperativeVector", extFeatures->cooperativeVector);
+		pushFeature2(extension, "cooperativeVectorTraining", extFeatures->cooperativeVectorTraining);
+		pushFeature2(extension, "cooperativeVectorRobustBufferAccess", extFeatures->cooperativeVectorRobustBufferAccess);
+		delete extFeatures;
+	}
+	if (extensionSupported("VK_EXT_shader_early_and_late_fragment_tests")) {
+		const char* extension("VK_EXT_shader_early_and_late_fragment_tests");
+		VkPhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesEXT* extFeatures = new VkPhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesEXT{};
+		extFeatures->sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_EARLY_AND_LATE_FRAGMENT_TESTS_FEATURES_EXT;
+		deviceFeatures2 = initDeviceFeatures2(extFeatures);
+		vulkanContext.vkGetPhysicalDeviceFeatures2KHR(device, &deviceFeatures2);
+		pushFeature2(extension, "shaderEarlyAndLateFragmentTests", extFeatures->shaderEarlyAndLateFragmentTests);
 		delete extFeatures;
 	}
 }
@@ -3114,29 +3173,6 @@ void VulkanDeviceInfoExtensions::readPhysicalFeatures_KHR() {
 		deviceFeatures2 = initDeviceFeatures2(extFeatures);
 		vulkanContext.vkGetPhysicalDeviceFeatures2KHR(device, &deviceFeatures2);
 		pushFeature2(extension, "samplerYcbcrConversion", extFeatures->samplerYcbcrConversion);
-		delete extFeatures;
-	}
-	if (extensionSupported("VK_KHR_portability_subset")) {
-		const char* extension("VK_KHR_portability_subset");
-		VkPhysicalDevicePortabilitySubsetFeaturesKHR* extFeatures = new VkPhysicalDevicePortabilitySubsetFeaturesKHR{};
-		extFeatures->sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PORTABILITY_SUBSET_FEATURES_KHR;
-		deviceFeatures2 = initDeviceFeatures2(extFeatures);
-		vulkanContext.vkGetPhysicalDeviceFeatures2KHR(device, &deviceFeatures2);
-		pushFeature2(extension, "constantAlphaColorBlendFactors", extFeatures->constantAlphaColorBlendFactors);
-		pushFeature2(extension, "events", extFeatures->events);
-		pushFeature2(extension, "imageViewFormatReinterpretation", extFeatures->imageViewFormatReinterpretation);
-		pushFeature2(extension, "imageViewFormatSwizzle", extFeatures->imageViewFormatSwizzle);
-		pushFeature2(extension, "imageView2DOn3DImage", extFeatures->imageView2DOn3DImage);
-		pushFeature2(extension, "multisampleArrayImage", extFeatures->multisampleArrayImage);
-		pushFeature2(extension, "mutableComparisonSamplers", extFeatures->mutableComparisonSamplers);
-		pushFeature2(extension, "pointPolygons", extFeatures->pointPolygons);
-		pushFeature2(extension, "samplerMipLodBias", extFeatures->samplerMipLodBias);
-		pushFeature2(extension, "separateStencilMaskRef", extFeatures->separateStencilMaskRef);
-		pushFeature2(extension, "shaderSampleRateInterpolationFunctions", extFeatures->shaderSampleRateInterpolationFunctions);
-		pushFeature2(extension, "tessellationIsolines", extFeatures->tessellationIsolines);
-		pushFeature2(extension, "tessellationPointMode", extFeatures->tessellationPointMode);
-		pushFeature2(extension, "triangleFans", extFeatures->triangleFans);
-		pushFeature2(extension, "vertexAttributeAccessBeyondStride", extFeatures->vertexAttributeAccessBeyondStride);
 		delete extFeatures;
 	}
 	if (extensionSupported("VK_KHR_shader_subgroup_extended_types")) {
@@ -3792,6 +3828,15 @@ void VulkanDeviceInfoExtensions::readPhysicalFeatures_KHR() {
 		pushFeature2(extension, "extendedFlags", extFeatures->extendedFlags);
 		delete extFeatures;
 	}
+	if (extensionSupported("VK_KHR_maintenance12")) {
+		const char* extension("VK_KHR_maintenance12");
+		VkPhysicalDeviceMaintenance12FeaturesKHR* extFeatures = new VkPhysicalDeviceMaintenance12FeaturesKHR{};
+		extFeatures->sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_MAINTENANCE_12_FEATURES_KHR;
+		deviceFeatures2 = initDeviceFeatures2(extFeatures);
+		vulkanContext.vkGetPhysicalDeviceFeatures2KHR(device, &deviceFeatures2);
+		pushFeature2(extension, "maintenance12", extFeatures->maintenance12);
+		delete extFeatures;
+	}
 }
 void VulkanDeviceInfoExtensions::readPhysicalFeatures_MESA() {
 	VkPhysicalDeviceFeatures2 deviceFeatures2{};
@@ -4219,6 +4264,15 @@ void VulkanDeviceInfoExtensions::readPhysicalFeatures_NV() {
 		deviceFeatures2 = initDeviceFeatures2(extFeatures);
 		vulkanContext.vkGetPhysicalDeviceFeatures2KHR(device, &deviceFeatures2);
 		pushFeature2(extension, "privateDataBaseHandle", extFeatures->privateDataBaseHandle);
+		delete extFeatures;
+	}
+	if (extensionSupported("VK_NV_ycbcr_image_mipmaps")) {
+		const char* extension("VK_NV_ycbcr_image_mipmaps");
+		VkPhysicalDeviceYcbcrImageMipmapsFeaturesNV* extFeatures = new VkPhysicalDeviceYcbcrImageMipmapsFeaturesNV{};
+		extFeatures->sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_YCBCR_IMAGE_MIPMAPS_FEATURES_NV;
+		deviceFeatures2 = initDeviceFeatures2(extFeatures);
+		vulkanContext.vkGetPhysicalDeviceFeatures2KHR(device, &deviceFeatures2);
+		pushFeature2(extension, "ycbcrImageMipmaps", extFeatures->ycbcrImageMipmaps);
 		delete extFeatures;
 	}
 }
