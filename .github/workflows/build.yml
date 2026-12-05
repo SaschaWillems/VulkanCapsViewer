@@ -147,8 +147,7 @@ jobs:
 
       - uses: jurplel/install-qt-action@v4
         with:
-          # todo: Needs to be updated to 6.8.5 once that's released
-          version: 6.8.3
+          version: 6.9.3
           host: mac
 
       - name: Prepare Vulkan SDK
