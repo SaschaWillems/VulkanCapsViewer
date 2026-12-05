@@ -1,5 +1,5 @@
 <?xml version='1.0'?>
-<manifest android:installLocation="auto" android:versionCode="48" android:versionName="4.13" package="de.saschawillems.vulkancapsviewer" xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest android:installLocation="auto" android:versionCode="49" android:versionName="4.14" package="de.saschawillems.vulkancapsviewer" xmlns:android="http://schemas.android.com/apk/res/android">
     <!-- %%INSERT_PERMISSIONS -->
     <supports-screens android:anyDensity="true" android:largeScreens="true" android:normalScreens="true" android:smallScreens="true"/>
     <!--%%INSERT_FEATURES-->
