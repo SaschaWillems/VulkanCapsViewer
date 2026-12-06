@@ -93,6 +93,12 @@
     <ClCompile Include="CustomFilterProxyModel.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="appUpdater.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="updateDialog.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="VulkanDeviceInfoExtensions.h">
@@ -129,6 +135,12 @@
     <ClInclude Include="VulkanContext.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <QtMoc Include="appUpdater.h">
+      <Filter>Header Files</Filter>
+    </QtMoc>
+    <QtMoc Include="updateDialog.h">
+      <Filter>Header Files</Filter>
+    </QtMoc>
   </ItemGroup>
   <ItemGroup>
     <CustomBuild Include="GeneratedFiles\debug\moc_predefs.h.cbt">

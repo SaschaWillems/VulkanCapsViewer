@@ -52,6 +52,7 @@
 #include <assert.h>
 #include <settingsDialog.h>
 #include "submitDialog.h"
+#include "updateDialog.h"
 
 #ifdef _WIN32
 #include <windows.h>
@@ -173,6 +174,10 @@ VulkanCapsViewer::VulkanCapsViewer(QWidget *parent)
     connect(ui.toolButtonExit, SIGNAL(pressed()), this, SLOT(slotClose()), Qt::QueuedConnection);
     connect(ui.toolButtonSettings, SIGNAL(pressed()), this, SLOT(slotSettings()), Qt::QueuedConnection);
     connect(ui.comboBox, SIGNAL(currentIndexChanged(int)), this, SLOT(slotComboTabChanged(int)), Qt::QueuedConnection);
+
+    appUpdater = new AppUpdater(this);
+    connect(appUpdater, &AppUpdater::updateAvailable, this, &VulkanCapsViewer::slotUpdateAvailable);
+    connect(appUpdater, &AppUpdater::checkFailed, this, &VulkanCapsViewer::slotUpdateCheckFailed);
 
     QPalette palette;
     palette.setColor(QPalette::Highlight, QColor(0, 120, 215));
@@ -2094,4 +2099,25 @@ void VulkanCapsViewer::setReportState(ReportState state)
         ui.labelDevicePresent->setText("<font color='#0000ff'>Could not get report state from database</font>");
     }
 }
+
+void VulkanCapsViewer::checkForUpdates()
+{
+#if !defined(VK_USE_PLATFORM_ANDROID_KHR) && !defined(VK_USE_PLATFORM_IOS_MVK)
+    if (appUpdater) {
+        appUpdater->checkForUpdates(version);
+    }
+#endif
+}
+
+void VulkanCapsViewer::slotUpdateAvailable(const UpdateInfo& info)
+{
+    UpdateDialog dialog(this, appUpdater, info);
+    dialog.exec();
+}
+
+void VulkanCapsViewer::slotUpdateCheckFailed(const QString& error)
+{
+    qWarning() << "Update check failed:" << error;
+}
+
 

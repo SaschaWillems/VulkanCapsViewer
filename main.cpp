@@ -141,5 +141,6 @@ int main(int argc, char *argv[])
 
     qInfo() << "Application start";
     vulkanCapsViewer.show();
+    vulkanCapsViewer.checkForUpdates();
     return application.exec();
 }

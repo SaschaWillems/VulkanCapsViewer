@@ -37,6 +37,7 @@
 #include "vulkanAndroid.h"
 #include "vulkanContext.h"
 #include "CustomFilterProxyModel.h"
+#include "appUpdater.h"
 
 #include "vulkan/vulkan.h"
 
@@ -81,6 +82,7 @@ public:
     void reportToJson(QString submitter, QString comment, QJsonObject& jsonObject);
     bool saveReport(QString fileName, QString submitter, QString comment);
     int uploadReportNonVisual(int deviceIndex, QString submitter, QString comment);
+    void checkForUpdates();
 private:
     uint32_t instanceApiVersion;
     int selectedDeviceIndex = 0;
@@ -123,6 +125,7 @@ private:
         QStandardItemModel profiles;
     } models;
     QFont boldFont;
+    AppUpdater* appUpdater = nullptr;
 #ifdef ANDROID
     ANativeWindow* nativeWindow = nullptr;
 #endif
@@ -168,6 +171,8 @@ private Q_SLOTS:
     void slotFilterFormats(QString text);
     void slotFilterProfiles(QString text);
     void slotComboTabChanged(int index);
+    void slotUpdateAvailable(const UpdateInfo& info);
+    void slotUpdateCheckFailed(const QString& error);
 };
 
 #endif // VULKANCAPSVIEWER_H
