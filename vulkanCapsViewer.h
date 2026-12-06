@@ -126,6 +126,7 @@ private:
     } models;
     QFont boldFont;
     AppUpdater* appUpdater = nullptr;
+    bool manualUpdateCheck = false;
 #ifdef ANDROID
     ANativeWindow* nativeWindow = nullptr;
 #endif
@@ -172,6 +173,7 @@ private Q_SLOTS:
     void slotFilterProfiles(QString text);
     void slotComboTabChanged(int index);
     void slotUpdateAvailable(const UpdateInfo& info);
+    void slotNoUpdateAvailable();
     void slotUpdateCheckFailed(const QString& error);
 };
 

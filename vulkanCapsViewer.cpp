@@ -25,6 +25,7 @@
 #include <iomanip>
 #include <type_traits>
 #include <QMessageBox>
+#include <QPushButton>
 #include <QFileDialog>
 #include <QStyleFactory>
 #include <QDesktopServices>
@@ -177,6 +178,7 @@ VulkanCapsViewer::VulkanCapsViewer(QWidget *parent)
 
     appUpdater = new AppUpdater(this);
     connect(appUpdater, &AppUpdater::updateAvailable, this, &VulkanCapsViewer::slotUpdateAvailable);
+    connect(appUpdater, &AppUpdater::noUpdateAvailable, this, &VulkanCapsViewer::slotNoUpdateAvailable);
     connect(appUpdater, &AppUpdater::checkFailed, this, &VulkanCapsViewer::slotUpdateCheckFailed);
 
     QPalette palette;
@@ -367,7 +369,22 @@ void VulkanCapsViewer::slotAbout()
         "Vulkan instance API version: " + apiVersionText(instanceApiVersion) + "<br/>"
         "Compiled against Vulkan header version: " + std::to_string(VK_HEADER_VERSION) + "<br/><br/>";
     aboutText << "</p>";
-    QMessageBox::about(this, tr("About the Vulkan Hardware Capability Viewer"), QString::fromStdString(aboutText.str()));
+    QMessageBox msgBox(this);
+    msgBox.setWindowTitle(tr("About the Vulkan Hardware Capability Viewer"));
+    msgBox.setTextFormat(Qt::RichText);
+    msgBox.setText(QString::fromStdString(aboutText.str()));
+    msgBox.setIconPixmap(windowIcon().pixmap(64, 64));
+#if !defined(VK_USE_PLATFORM_ANDROID_KHR) && !defined(VK_USE_PLATFORM_IOS_MVK)
+    QPushButton* checkUpdatesButton = msgBox.addButton(tr("Check for updates"), QMessageBox::ActionRole);
+#endif
+    msgBox.addButton(QMessageBox::Ok);
+    msgBox.exec();
+#if !defined(VK_USE_PLATFORM_ANDROID_KHR) && !defined(VK_USE_PLATFORM_IOS_MVK)
+    if (msgBox.clickedButton() == checkUpdatesButton) {
+        manualUpdateCheck = true;
+        checkForUpdates();
+    }
+#endif
 }
 
 void VulkanCapsViewer::slotComboBoxGPUIndexChanged(int index)
@@ -2111,13 +2128,26 @@ void VulkanCapsViewer::checkForUpdates()
 
 void VulkanCapsViewer::slotUpdateAvailable(const UpdateInfo& info)
 {
+    manualUpdateCheck = false;
     UpdateDialog dialog(this, appUpdater, info);
     dialog.exec();
+}
+
+void VulkanCapsViewer::slotNoUpdateAvailable()
+{
+    if (manualUpdateCheck) {
+        manualUpdateCheck = false;
+        QMessageBox::information(this, tr("No Updates Available"), tr("You are already running the latest version (%1).").arg(version));
+    }
 }
 
 void VulkanCapsViewer::slotUpdateCheckFailed(const QString& error)
 {
     qWarning() << "Update check failed:" << error;
+    if (manualUpdateCheck) {
+        manualUpdateCheck = false;
+        QMessageBox::warning(this, tr("Update Check Failed"), tr("Could not check for updates:\n%1").arg(error));
+    }
 }
 
 
