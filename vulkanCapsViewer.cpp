@@ -360,7 +360,8 @@ void VulkanCapsViewer::slotAbout()
         "For usage and distribution details refer to the readme<br/><br/>"
         "<a href='https://www.gpuinfo.org'>https://www.gpuinfo.org</a><br><br>"
         "Vulkan instance API version: " + apiVersionText(instanceApiVersion) + "<br/>"
-        "Compiled against Vulkan header version: " + std::to_string(VK_HEADER_VERSION) + "<br/><br/>";
+        "Compiled against Vulkan header version: " + std::to_string(VK_HEADER_VERSION) + "<br/><br/>"
+        "Compiled against Qt Version: " + QT_VERSION_STR + "<br/>";
     aboutText << "</p>";
     QMessageBox::about(this, tr("About the Vulkan Hardware Capability Viewer"), QString::fromStdString(aboutText.str()));
 }
