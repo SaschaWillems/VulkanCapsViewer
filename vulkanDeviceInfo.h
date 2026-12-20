@@ -48,6 +48,14 @@
 #include <sys/system_properties.h>
 #endif
 
+#if defined(VK_USE_PLATFORM_OHOS)
+#include <deviceinfo.h>
+inline std::string deviceInfoValue(const char* value)
+{
+    return value ? std::string(value) : std::string();
+}
+#endif
+
 #include "vulkanAndroid.h"
 #if !defined(DISABLE_PROFILES)
 #define VP_USE_OBJECT 1
