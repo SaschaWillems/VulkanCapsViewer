@@ -141,21 +141,45 @@ void VulkanDeviceInfo::readSupportedFormats()
     // Generate format listing from core and supported extensions
     std::vector<uint64_t> formatList{};
 
-    // Core formats
+    // Core formats (1.0)
     int32_t firstFormat = VK_FORMAT_R4G4_UNORM_PACK8;
     int32_t lastFormat = VK_FORMAT_ASTC_12x12_SRGB_BLOCK;
     for (int32_t format = firstFormat; format <= lastFormat; format++) {
         formatList.push_back(format);
     }
-    // VK_KHR_sampler_ycbcr_conversion
-    if (extensionSupported(VK_KHR_SAMPLER_YCBCR_CONVERSION_EXTENSION_NAME)) {
-        for (int32_t format = VK_FORMAT_G8B8G8R8_422_UNORM; format < VK_FORMAT_G16_B16_R16_3PLANE_444_UNORM; format++) {
+    // Core 1.1 / VK_KHR_sampler_ycbcr_conversion
+    if (vulkanVersionSupported(1, 1) || extensionSupported(VK_KHR_SAMPLER_YCBCR_CONVERSION_EXTENSION_NAME)) {
+        for (int32_t format = VK_FORMAT_G8B8G8R8_422_UNORM; format <= VK_FORMAT_G16_B16_R16_3PLANE_444_UNORM; format++) {
+            formatList.push_back((VkFormat)format);
+        }
+    }
+    // Core 1.3 / VK_EXT_texture_compression_astc_hdr
+    if (vulkanVersionSupported(1, 3) || extensionSupported(VK_EXT_TEXTURE_COMPRESSION_ASTC_HDR_EXTENSION_NAME)) {
+        for (int32_t format = VK_FORMAT_ASTC_4x4_SFLOAT_BLOCK; format <= VK_FORMAT_ASTC_12x12_SFLOAT_BLOCK; format++) {
+            formatList.push_back((VkFormat)format);
+        }
+    }
+    // Core 1.3 / VK_EXT_ycbcr_2plane_444_formats
+    if (vulkanVersionSupported(1, 3) || extensionSupported(VK_EXT_YCBCR_2PLANE_444_FORMATS_EXTENSION_NAME)) {
+        for (int32_t format = VK_FORMAT_G8_B8R8_2PLANE_444_UNORM; format <= VK_FORMAT_G16_B16R16_2PLANE_444_UNORM; format++) {
+            formatList.push_back((VkFormat)format);
+        }
+    }
+    // Core 1.3 / VK_EXT_4444_formats
+    if (vulkanVersionSupported(1, 3) || extensionSupported(VK_EXT_4444_FORMATS_EXTENSION_NAME)) {
+        for (int32_t format = VK_FORMAT_A4R4G4B4_UNORM_PACK16; format <= VK_FORMAT_A4B4G4R4_UNORM_PACK16; format++) {
+            formatList.push_back((VkFormat)format);
+        }
+    }
+    // Core 1.4 / VK_KHR_maintenance5
+    if (vulkanVersionSupported(1, 4) || extensionSupported(VK_KHR_MAINTENANCE_5_EXTENSION_NAME)) {
+        for (int32_t format = VK_FORMAT_A1B5G5R5_UNORM_PACK16; format <= VK_FORMAT_A8_UNORM; format++) {
             formatList.push_back((VkFormat)format);
         }
     }
     // VK_IMG_FORMAT_PVRTC_EXTENSION_NAME
     if (extensionSupported(VK_IMG_FORMAT_PVRTC_EXTENSION_NAME)) {
-        for (int32_t format = VK_FORMAT_PVRTC1_2BPP_UNORM_BLOCK_IMG; format < VK_FORMAT_PVRTC2_4BPP_SRGB_BLOCK_IMG; format++) {
+        for (int32_t format = VK_FORMAT_PVRTC1_2BPP_UNORM_BLOCK_IMG; format <= VK_FORMAT_PVRTC2_4BPP_SRGB_BLOCK_IMG; format++) {
             formatList.push_back((VkFormat)format);
         }
     }
