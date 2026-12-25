@@ -1,5 +1,6 @@
 # example usage:
-# You must tell cmake where to find the Vulkan Headers and a loader library. For example on macOS:
+# Headers come from the Vulkan-Headers submodule and the loader from find_package(Vulkan),
+# both overridable. For example on macOS:
 #
 # cmake .. -DVULKAN_LOADER_INSTALL_DIR=/Users/lunarg/VulkanSDK/1.3.230.0/macOS
 # cmake --build . --config Release
